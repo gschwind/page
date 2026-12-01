@@ -37,13 +37,13 @@ public:
 	time64_t(int64_t nsec) : nsec(nsec) { }
 
 	time64_t(long sec, long nsec) {
-		this->nsec = static_cast<int64_t>(sec) * static_cast<int64_t>(1000000000L) + static_cast<int64_t>(nsec);
+		this->nsec = static_cast<int64_t>(sec) * static_cast<int64_t>(1000000000LL) + static_cast<int64_t>(nsec);
 	}
 
 	operator timespec() {
 		timespec t;
-		t.tv_nsec = nsec % 1000000000L;
-		t.tv_sec = nsec / 1000000000L;
+		t.tv_nsec = nsec % 1000000000LL;
+		t.tv_sec = nsec / 1000000000LL;
 		return t;
 	}
 
@@ -61,7 +61,7 @@ public:
 	void update_to_current_time() {
 		timespec cur_tic;
 		clock_gettime(CLOCK_MONOTONIC, &cur_tic);
-		nsec = cur_tic.tv_sec * 1000000000L + cur_tic.tv_nsec;
+		nsec = cur_tic.tv_sec * 1000000000LL + cur_tic.tv_nsec;
 		//printf("time = %ld, %ld %ld\n", nsec, cur_tic.tv_sec, cur_tic.tv_nsec);
 		// May be for safe truncate
 		// nsec = (cur_tic.tv_sec - ((cur_tic.tv_sec / 1000000000L) * 1000000000L)) * 1000000000L + cur_tic.tv_nsec;
@@ -122,11 +122,11 @@ public:
 	}
 
 	int64_t milliseconds() {
-		return nsec / 1000000L;
+		return nsec / 1000000LL;
 	}
 
 	int64_t microseconds() {
-		return nsec / 1000L;
+		return nsec / 1000LL;
 	}
 
 	int64_t nanoseconds() {

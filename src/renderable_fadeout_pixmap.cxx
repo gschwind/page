@@ -61,7 +61,7 @@ void renderable_fadeout_pixmap_t::render(cairo_t * cr, region const & area)
 
 void renderable_fadeout_pixmap_t::update_layout(time64_t const time)
 {
-	if (time < (_start_time + time64_t(1000000000L))) {
+	if (time < (_start_time + time64_t(static_cast<int64_t>(1000000000LL)))) {
 		double ratio = (static_cast<double>(time - _start_time) / static_cast<double const>(1000000000L));
 		ratio = ratio*1.05 - 0.025;
 		ratio = min(1.0, max(0.0, ratio));

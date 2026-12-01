@@ -63,7 +63,7 @@
 
 namespace page {
 
-time64_t const page_t::default_wait{1000000000L / 120L};
+time64_t const page_t::default_wait{static_cast<int64_t>(1000000000LL / 120LL)};
 bool mainloop_t::got_sigterm = false;
 
 
