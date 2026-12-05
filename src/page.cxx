@@ -2771,8 +2771,9 @@ void page_t::process_shape_notify_event(xcb_generic_event_t const * e) {
 void page_t::process_counter_notify_event(xcb_generic_event_t const * _e)
 {
 	auto e = reinterpret_cast<xcb_sync_counter_notify_event_t const *>(_e);
-	printf("counter notify id = %u, value = %lu, timestamp = %u\n", e->counter,
-			xcb_sync_system_counter_int64_swap(&e->counter_value), e->timestamp);
+	std::cout << "counter notify id = " << e->counter
+		<< ", value = " << xcb_sync_system_counter_int64_swap(&e->counter_value)
+		<< ", timestamp = " << e->timestamp << std::endl;
 }
 
 void page_t::process_alarm_notify_event(xcb_generic_event_t const * _e)
